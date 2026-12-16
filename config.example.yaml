@@ -1,0 +1,28 @@
+# ctx-raw-to-md の設定（人が編集するファイル）。config.yaml にコピーして使う（config.yaml はコミットしない）。
+# パスの ~ はホームに展開される。相対パスは context_root からの相対。
+
+# Context 格納フォルダ = OKF v0.3 バンドルのルート。
+context_root: ~/.claude/docs
+bundle_title: 自分の Context 格納フォルダ
+bundle_description: 会話ログ・変換済み資料などを OKF 形式で蓄積し、全 AI ツールが参照する個人コンテキスト。
+
+raw2md:
+  targets:
+    - src: ~/.claude/docs/raw            # ユーザー由来の元データ（ここには書かない）
+      out: ~/.claude/docs/md             # 同じ相対パス・同じベースネームの .md を作る
+      exclude: []                        # 除外する glob（例: "mail/**", "Plaud/*.mp3"）
+      # html:                            # 人が読む図入り HTML も作る（図は埋め込み、1ファイルで完結）
+      #   - glob: "kindle/**/*.md"
+      #     out: ~/.claude/docs/html     # md と同じ相対パスで置く
+      #     kindle: true                 # ページ表示・柱の除去、画面の切れ目の段落つなぎ
+  max_files_per_run: 300
+  budget_minutes: 50                     # この時間を超えたら新しいファイルに着手しない（残りは次回）
+  wrap_markdown: true                    # raw の .md/.txt も OKF frontmatter を付けて md 側に作る
+  skip_sibling_transcript: true          # 音声と同じ名前で始まる .md/.txt が隣にあれば文字起こし済みとみなす
+  pdf_ocr_fallback: true                 # 文字が取れない PDF は yomitoku で OCR（下の2項目が必要）
+  ocr_images: true
+  whisper_model: small
+  whisper_language: ja
+  # yomitoku を別の venv に入れている場合（未設定なら OCR は飛ばす）
+  # yomitoku_python: ~/yomitoku/.venv/Scripts/python.exe
+  # yomitoku_script: ~/yomitoku/pdf_to_markdown.py
